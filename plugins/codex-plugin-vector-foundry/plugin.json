@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "codex-plugin-vector-foundry",
+  "version": "0.1.0",
+  "description": "Look up cloud services, regions and SVG icons. Research authoritative sources to prepare a new vector when a suitable icon is missing.",
+  "author": {
+    "name": "Joel Gangini"
+  },
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Vector Foundry",
+        "shortDescription": "Cloud catalogs and SVG icons",
+        "longDescription": "Look up cloud services, regions and SVG icons. Research authoritative sources to prepare a new vector when a suitable icon is missing.",
+        "developerName": "Joel Gangini",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "defaultPrompt": [
+          "Find the SVG and cloud region for my architecture diagram.",
+          "Research and prepare a reviewable SVG for a missing icon."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}

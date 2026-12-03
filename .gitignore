@@ -1,0 +1,11 @@
+.codex/
+.sentrux/
+.archify/
+graphify-out/
+tmp/
+__pycache__/
+*.pyc
+.venv/
+/AGENTS.md
+/.graphifyignore
+/.sembleignore

@@ -1,0 +1,20 @@
+{
+  "name": "vector-foundry",
+  "interface": {
+    "displayName": "Vector Foundry"
+  },
+  "plugins": [
+    {
+      "name": "codex-plugin-vector-foundry",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex-plugin-vector-foundry"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

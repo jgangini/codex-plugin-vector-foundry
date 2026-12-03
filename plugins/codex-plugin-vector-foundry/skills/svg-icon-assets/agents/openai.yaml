@@ -1,0 +1,4 @@
+interface:
+  display_name: "SVG Icons"
+  short_description: "Find cloud assets and create SVG drafts"
+  default_prompt: "Use $svg-icon-assets to find an icon; if it is missing, research its source and prepare a vector for review."
