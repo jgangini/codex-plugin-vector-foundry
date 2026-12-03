@@ -2,7 +2,7 @@
 
 ![GitHub releases supply the Codex marketplace, which installs the SVG Icons skill. The skill reads local catalogs and SVGs or researches a missing icon for review.](assets/arquitectura.png)
 
-Vector Foundry is a skill plugin. The GitHub marketplace points to the plugin package in this repository. Codex loads the skill and runs its Python helper on the machine hosting the session. In a Whiteboard installation that machine is the Codex App Server host.
+Vector Foundry is a reusable Codex skill with a standalone Python helper. The GitHub marketplace points to the plugin package in this repository. Codex CLI can load the skill locally and a host application can install it in its App Server profile. The illustration shows the App Server integration. Catalog resolution and SVG export can also run directly through the helper.
 
 | Component | Responsibility |
 |---|---|

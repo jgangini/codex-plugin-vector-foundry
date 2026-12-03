@@ -1,6 +1,8 @@
-# Install and resolve your first cloud icon
+# Install and use Vector Foundry
 
-Use the same host and Codex profile as Whiteboard's App Server. The runtime needs Python 3.11 or later for the helper and read access to the GitHub marketplace. An access token stays on the server through the configured Git credential helper. For a fixed installation, add --ref v0.1.0 to the marketplace add command. The command below tracks the marketplace for future updates.
+## Codex CLI
+
+Use Codex CLI and Python 3.11 or later. Register the public marketplace and install the skill.
 
 ```sh
 codex plugin marketplace add https://github.com/jgangini/codex-plugin-vector-foundry.git
@@ -8,10 +10,25 @@ codex plugin add codex-plugin-vector-foundry@vector-foundry
 codex plugin list --marketplace vector-foundry
 ```
 
-Whiteboard displays installed plugins in its catalog. Installing a package there makes it available to the App Server profile. The Whiteboard visual agent currently needs an explicit profile change before it can use that package. Adding the plugin does not grant browsing in a restricted profile.
+To keep a fixed version, use --ref v0.1.0 with the marketplace add command. In a Codex session with Vector Foundry enabled, ask for the service ID, icon ID and region for Oracle Object Storage in commercial Chicago. The result identifies the service and the commercial region us-chicago-1.
 
-In a Codex session with Vector Foundry enabled, ask for Oracle Object Storage in a commercial Chicago region. The service lookup returns the canonical Oracle name and icon ID. The region lookup can return more than one Chicago match. Ask to confirm the commercial region or supply its exact ID, us-chicago-1.
+For a presentation, ask for a generic workflow icon in SVG. Vector Foundry can export the bundled Lucide asset and its provenance. If a suitable vector is missing, use the [research and candidate workflow](../plugins/codex-plugin-vector-foundry/skills/svg-icon-assets/references/obtaining-missing-assets.md) to prepare one for review.
 
-For offline use, run the examples in [SVG Icons](../plugins/codex-plugin-vector-foundry/skills/svg-icon-assets/SKILL.md). Supply --asset-pack with an authorized Whiteboard catalog directory to export the package's existing icon bytes. Without that pack, the index can still identify the asset and point to its source. For a missing icon, follow the [research and candidate workflow](../plugins/codex-plugin-vector-foundry/skills/svg-icon-assets/references/obtaining-missing-assets.md).
+## Standalone Python
 
-To update a Git-backed marketplace, refresh its source with codex plugin marketplace upgrade vector-foundry and inspect the reported candidate in Whiteboard. Keep the prior reviewed tag or checkout for rollback. For a marketplace pinned to a tag, register the newly reviewed tag before upgrading the installed plugin.
+From a checkout, query the catalog or export a generic icon with Python 3.11 or later.
+
+```sh
+python3 plugins/codex-plugin-vector-foundry/skills/svg-icon-assets/scripts/icons.py region us-central1-a --provider gcp
+python3 plugins/codex-plugin-vector-foundry/skills/svg-icon-assets/scripts/icons.py fetch --library lucide --name workflow --out ./exports
+```
+
+On Windows, replace python3 with py -3.11. The commands return the GCP zone and its parent region, and write the Lucide workflow SVG with its provenance, respectively.
+
+## Whiteboard integration
+
+Register the marketplace on the Codex App Server host using the same Codex profile as Whiteboard. Whiteboard lists installed plugins and uses the service lookup when its visual profile exposes the tool. Ask Whiteboard Assistant to draw Oracle Object Storage using Vector Foundry. The agent resolves the service and Whiteboard uses the corresponding SVG from its catalog. To export bytes from another authorized Whiteboard pack with the helper, use the asset pack option described in [SVG Icons](../plugins/codex-plugin-vector-foundry/skills/svg-icon-assets/SKILL.md).
+
+## Updates
+
+To update a Git-backed marketplace, refresh its source with codex plugin marketplace upgrade vector-foundry and inspect available versions with codex plugin list --marketplace vector-foundry. Keep the prior reviewed tag or checkout for rollback. For a marketplace pinned to a tag, register the newly reviewed tag before upgrading the installed plugin.

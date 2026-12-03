@@ -7,18 +7,22 @@
 <p align="center"><a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a> <a href="plugins/codex-plugin-vector-foundry/plugin.json"><img alt="Plugin version 0.1.0" src="https://img.shields.io/badge/plugin-0.1.0-blue?style=flat-square"></a></p>
 
 <p align="center"><strong>Technologies</strong></p>
-<p align="center"><a href="https://www.python.org/"><img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-blue?style=flat-square"></a> <a href="https://learn.chatgpt.com/docs/app-server"><img alt="Codex App Server" src="https://img.shields.io/badge/Codex-App%20Server-blue?style=flat-square"></a></p>
+<p align="center"><a href="https://www.python.org/"><img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-blue?style=flat-square"></a> <a href="https://learn.chatgpt.com/docs/cli"><img alt="Codex CLI" src="https://img.shields.io/badge/Codex-CLI-blue?style=flat-square"></a></p>
 
 ## Quick start
 
-With Codex CLI and GitHub access to this repository, register the marketplace, then add the plugin.
+Vector Foundry works in a regular Codex session or as a standalone Python helper. To install the skill, use Codex CLI and Python 3.11 or later. Register the public marketplace, then add the plugin.
 
 ```sh
 codex plugin marketplace add https://github.com/jgangini/codex-plugin-vector-foundry.git
 codex plugin add codex-plugin-vector-foundry@vector-foundry
 ```
 
-In Whiteboard, register it on the host running Codex App Server. The Plugins catalog lists and manages packages installed on that host. The first install runs on the host. The visual agent needs a separate change to enable the plugin and its web capability. See the [installation tutorial](docs/tutorial.md).
+Open a Codex session with the skill and ask it to resolve a cloud service and region, or export a generic Lucide SVG for a slide, interface or diagram. You can also run the helper with Python from a checkout. [Tutorial](docs/tutorial.md)
+
+## Integrations
+
+Vector Foundry provides catalog lookup and SVG preparation. A host application can use the results alongside its own canvas or workflow. [Whiteboard integration](docs/tutorial.md#whiteboard-integration)
 
 ## Catalog coverage
 
