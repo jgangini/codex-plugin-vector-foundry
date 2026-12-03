@@ -1,4 +1,4 @@
-"""Search and export bundled SVG assets offline. Python standard library only."""
+"""Search, verify and export bundled or official SVG icons. Standard library only."""
 import argparse
 import hashlib
 import json
@@ -10,9 +10,33 @@ import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 from cloud_catalog import PROVIDERS, search as search_cloud
+from official_svg import SOURCES, fetch_official
 from svg_prepare import MAX_BYTES, geometry, validate_svg
 
 SKILL = Path(__file__).resolve().parents[1]
+
+def default_cache():
+    base = os.environ.get('LOCALAPPDATA') if os.name == 'nt' else os.environ.get('XDG_CACHE_HOME')
+    return (Path(base) if base else Path.home() / '.cache') / 'vector-foundry' / 'archives'
+
+
+def load_icon_catalog():
+    references = SKILL / 'references'
+    catalog = json.loads((references / 'local-catalog.json').read_text('utf-8'))
+    index = json.loads((references / 'official-icons.json').read_text('utf-8'))
+    for library, items in index['entries'].items():
+        for name, variants in items.items():
+            for theme, (archive_hash, member, sha, kind) in variants.items():
+                record = catalog[library]['icons'].get(name, {}).get(theme)
+                if record is not None:
+                    record['official'] = {
+                        'url': index['archives'][archive_hash], 'archive_sha256': archive_hash,
+                        'member': member, 'source_sha256': sha, 'kind': kind,
+                    }
+    okit = json.loads((references / 'oci-okit.json').read_text('utf-8'))
+    catalog['oci']['icons'].update(okit)
+    return catalog
+
 
 def checked_path(path):
     path = Path(path).absolute()
@@ -69,7 +93,7 @@ def source_bytes(record, pack):
     data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != record['sha256']:
         raise ValueError('Asset hash does not match the catalog')
-    validate_svg(data)
+    static_svg(data, allow_dimensions=True)
     return data
 
 
@@ -78,6 +102,14 @@ def validate_candidate(path):
     if not candidate.is_file() or candidate.stat().st_size > MAX_BYTES:
         raise ValueError('Expected a local SVG file under the size limit')
     data = candidate.read_bytes()
+    root = static_svg(data)
+    if not geometry(root):
+        raise ValueError('SVG has no supported vector shape elements')
+    return {'validation': 'PASS', 'sha256': hashlib.sha256(data).hexdigest(),
+            'bytes': len(data), 'viewBox': root.get('viewBox')}
+
+
+def static_svg(data, allow_dimensions=False):
     text = data.decode('utf-8-sig')
     declaration = re.match(r'<\?xml\s+([^?]*)\?>', text)
     if declaration:
@@ -87,11 +119,18 @@ def validate_candidate(path):
         text = text[declaration.end():]
     if '\x00' in text or '<?' in text:
         raise ValueError('Candidate contains null bytes or processing instructions')
-    root = validate_svg(data)
-    if not geometry(root):
-        raise ValueError('SVG has no supported vector shape elements')
-    return {'validation': 'PASS', 'sha256': hashlib.sha256(data).hexdigest(),
-            'bytes': len(data), 'viewBox': root.get('viewBox')}
+    return validate_svg(data, allow_dimensions=allow_dimensions)
+
+
+def icon_bytes(args, source):
+    official = source.get('official')
+    if args.asset_pack or 'file' in source or args.library not in SOURCES:
+        return source_bytes(source, args.asset_pack), None
+    if official is None:
+        raise ValueError('No verified SVG source for this entry. Official library: ' + SOURCES[args.library][1])
+    if source['status'] == 'legacy' and not args.allow_legacy:
+        raise ValueError('Legacy icon. Use a current icon for new work, or --allow-legacy for an existing diagram')
+    return fetch_official(args.library, official, args.cache_dir, checked_path, args.offline)
 
 
 def fetch_icon(args, catalog):
@@ -100,19 +139,27 @@ def fetch_icon(args, catalog):
     if args.color and (args.library != 'lucide' or not re.fullmatch(r'#[0-9a-fA-F]{6}', args.color)):
         raise ValueError('Only Lucide supports an explicit six-digit color')
     entry, source, variant = select_asset(catalog, args.library, args.name, args.theme)
-    data = source_bytes(source, args.asset_pack)
-    root = validate_svg(data)
+    data, provenance = icon_bytes(args, source)
+    root = static_svg(data, allow_dimensions=args.library != 'lucide')
     if args.color:
         root.set('color', args.color)
-    root.set('width', str(args.size or (24 if args.library == 'lucide' else 48)))
-    root.set('height', str(args.size or (24 if args.library == 'lucide' else 48)))
-    root.set('preserveAspectRatio', 'xMidYMid meet')
-    rendered = ET.tostring(root, encoding='utf-8', xml_declaration=True)
-    validate_svg(rendered)
+    rendered = data
+    if args.library == 'lucide':
+        root.set('width', str(args.size or 24))
+        root.set('height', str(args.size or 24))
+        root.set('preserveAspectRatio', 'xMidYMid meet')
+        rendered = ET.tostring(root, encoding='utf-8', xml_declaration=True)
+        validate_svg(rendered)
     filename = f'{args.library}-{args.name}' + (f'-{variant}' if variant != 'default' else '') + '.svg'
-    if args.library != 'lucide':
-        rendered = data
-    record = dict(source, library=args.library, name=args.name, theme=variant, file=filename, bundled_sha256=source['sha256'], sha256=hashlib.sha256(rendered).hexdigest(), color=args.color)
+    metadata = {key: value for key, value in source.items() if key not in ('official', 'license_file')}
+    record = dict(metadata, library=args.library, name=args.name, theme=variant, file=filename,
+                  sha256=hashlib.sha256(rendered).hexdigest(), color=args.color)
+    if provenance:
+        record.pop('pack_file', None)
+        record.pop('preparation', None)
+        record.update(provenance)
+    else:
+        record['bundled_sha256'] = source['sha256']
     out = checked_path(args.out)
     manifest_path = checked_path(out / 'icons-manifest.json')
     manifest = json.loads(manifest_path.read_text('utf-8')) if manifest_path.exists() else {'version':2, 'icons':[]}
@@ -120,7 +167,8 @@ def fetch_icon(args, catalog):
     if previous is not None and previous != record:
         raise ValueError('Existing provenance differs; choose another output directory')
     files = [(out / filename, rendered)]
-    for value in entry['license_files']:
+    licenses = [source['license_file']] if 'license_file' in source else entry['license_files']
+    for value in licenses:
         files.append((out / 'licenses' / Path(value).name, bundled_path(value).read_bytes()))
     # Inspect all destination files before writing any of them.
     for path, content in files:
@@ -152,9 +200,10 @@ def search_catalog(catalog, query, library=None, limit=40):
             haystack = normalized(' '.join([lib,name,first['label'],first.get('category',''),*first.get('aliases',[])]))
             if all(t in haystack for t in terms):
                 result.append({'library':lib,'name':name,'label':first['label'],'variants':list(variants),'status':first['status'],'contrast':first['preparation']['contrast'],
-                    'availability':'bundled' if 'file' in first else 'local_pack' if 'pack_file' in first else 'source',
-                    'source':first.get('source')})
-    result.sort(key=lambda r:(r['status'] != 'current', r['library'], r['name']))
+                    'availability': ('bundled' if 'file' in first else 'official' if 'official' in first
+                                     else 'source' if lib in SOURCES else 'local_pack'),
+                    'source':first.get('official', {}).get('url') or first.get('source') or (SOURCES[lib][1] if lib in SOURCES else None)})
+    result.sort(key=lambda r:(r['status'] not in ('current', 'pinned'), r['status'] == 'legacy', r['library'], r['name']))
     return {'matches':len(result),'returned':min(limit,len(result)),'icons':result[:limit]}
 
 def audit(catalog, library=None, pack=None):
@@ -167,6 +216,8 @@ def audit(catalog, library=None, pack=None):
             for record in variants.values():
                 if 'file' in record or (pack and 'pack_file' in record):
                     source_bytes(record, pack)
+                    if 'license_file' in record:
+                        bundled_path(record['license_file']).read_bytes()
                     count += 1
                 else:
                     indexed_only += 1
@@ -188,7 +239,10 @@ def main():
     fetch.add_argument('--out', required=True)
     fetch.add_argument('--color')
     fetch.add_argument('--size', type=int)
-    fetch.add_argument('--asset-pack', type=Path, help='Authorized Whiteboard SVG catalog directory')
+    fetch.add_argument('--asset-pack', type=Path, help='Optional, previously authorized SVG asset pack')
+    fetch.add_argument('--cache-dir', type=Path, default=default_cache(), help='Cache for verified provider archives')
+    fetch.add_argument('--offline', action='store_true', help='Use bundled or already cached SVG sources')
+    fetch.add_argument('--allow-legacy', action='store_true', help='Restore a legacy icon in an existing diagram')
     verify = sub.add_parser('audit')
     verify.add_argument('--library')
     verify.add_argument('--asset-pack', type=Path)
@@ -210,7 +264,7 @@ def main():
             result = search_cloud(args.command, args.query, normalized, args.provider, args.limit)
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return
-    catalog = json.loads((SKILL/'references/local-catalog.json').read_text('utf-8'))
+    catalog = load_icon_catalog()
     if getattr(args,'library',None) and args.library not in catalog:
         parser.error('Unknown library; use libraries')
     if args.command == 'fetch' and args.size is not None:

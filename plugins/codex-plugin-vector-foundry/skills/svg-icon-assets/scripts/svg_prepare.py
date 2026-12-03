@@ -15,13 +15,18 @@ BLACK = {'black', '#000', '#000000', 'rgb(0,0,0)'}
 def local(node):
     return node.tag.rsplit('}', 1)[-1]
 
-def validate_svg(data):
+def validate_svg(data, *, allow_dimensions=False):
     if len(data) > MAX_BYTES or re.search(br'<!DOCTYPE|<!ENTITY', data, re.I):
         raise ValueError('SVG oversized or contains a document type/entity')
     root = ET.fromstring(data)
     if root.tag != '{' + NS + '}svg':
         raise ValueError('Expected SVG with its standard namespace')
-    box = [float(n) for n in root.get('viewBox', '').replace(',', ' ').split()]
+    view_box = root.get('viewBox')
+    if view_box is None and allow_dimensions:
+        dimensions = [root.get('width', ''), root.get('height', '')]
+        if all(re.fullmatch(r'(?:\d+(?:\.\d*)?|\.\d+)(?:px)?', n) for n in dimensions):
+            view_box = '0 0 ' + ' '.join(n.removesuffix('px') for n in dimensions)
+    box = [float(n) for n in (view_box or '').replace(',', ' ').split()]
     if len(box) != 4 or not all(math.isfinite(n) for n in box) or min(box[2:]) <= 0:
         raise ValueError('Invalid viewBox')
     if sum(1 for _ in root.iter()) > 20000:

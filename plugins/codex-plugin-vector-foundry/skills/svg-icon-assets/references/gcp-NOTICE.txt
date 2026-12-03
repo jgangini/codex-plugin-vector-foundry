@@ -1,4 +1,3 @@
 GCP architecture artwork. Rights remain with the provider.
 Official source and usage guidance: https://cloud.google.com/icons
-Only static vector files are bundled. Background removals and source hashes are recorded per asset.
-Prepared derivatives are not claimed to be byte-identical official originals or an endorsement.
+Provider toolkit artwork is obtained from its official source for use under the provider terms. Provenance describes original bytes and any conversions or extractions.

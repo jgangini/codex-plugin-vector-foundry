@@ -1,0 +1,92 @@
+{
+  "okit-api-gateway": {
+    "default": {
+      "file": "assets/oci/okit-api-gateway.svg",
+      "label": "API Gateway (Oracle OKIT)",
+      "category": "Oracle OKIT",
+      "aliases": [
+        "API Gateway",
+        "Oracle OCI API Gateway"
+      ],
+      "status": "pinned",
+      "source": "https://github.com/oracle/oci-designer-toolkit/blob/703d25cd197fe96c4339801137b9a5456973cb79/okitclassic/okitserver/static/okit/palette/svg/APIGateway.svg",
+      "sha256": "623075fd1d84d868694d51ab9bc682afe40205a1c94b1eaf15395e1bbb16f46a",
+      "license_file": "references/oci-okit-UPL.txt",
+      "preparation": {
+        "contrast": "review-on-both"
+      }
+    }
+  },
+  "okit-buckets": {
+    "default": {
+      "file": "assets/oci/okit-buckets.svg",
+      "label": "Buckets (Oracle OKIT)",
+      "category": "Oracle OKIT",
+      "aliases": [
+        "Buckets",
+        "Oracle OCI Buckets"
+      ],
+      "status": "pinned",
+      "source": "https://github.com/oracle/oci-designer-toolkit/blob/703d25cd197fe96c4339801137b9a5456973cb79/okitclassic/okitserver/static/okit/palette/svg/Buckets.svg",
+      "sha256": "fef15ea4a4a5baae9acaff00505c72807107a01c8c995662ebc29d16f8d1a5d8",
+      "license_file": "references/oci-okit-UPL.txt",
+      "preparation": {
+        "contrast": "review-on-both"
+      }
+    }
+  },
+  "okit-file-storage": {
+    "default": {
+      "file": "assets/oci/okit-file-storage.svg",
+      "label": "File Storage (Oracle OKIT)",
+      "category": "Oracle OKIT",
+      "aliases": [
+        "File Storage",
+        "Oracle OCI File Storage"
+      ],
+      "status": "pinned",
+      "source": "https://github.com/oracle/oci-designer-toolkit/blob/703d25cd197fe96c4339801137b9a5456973cb79/okitclassic/okitserver/static/okit/palette/svg/FileStorage.svg",
+      "sha256": "9794d5549918e740bb7b49c4baea502dcc6e6290230a0c5f843c22f03d28c30a",
+      "license_file": "references/oci-okit-UPL.txt",
+      "preparation": {
+        "contrast": "review-on-both"
+      }
+    }
+  },
+  "okit-functions": {
+    "default": {
+      "file": "assets/oci/okit-functions.svg",
+      "label": "Functions (Oracle OKIT)",
+      "category": "Oracle OKIT",
+      "aliases": [
+        "Functions",
+        "Oracle OCI Functions"
+      ],
+      "status": "pinned",
+      "source": "https://github.com/oracle/oci-designer-toolkit/blob/703d25cd197fe96c4339801137b9a5456973cb79/okitclassic/okitserver/static/okit/palette/svg/Functions.svg",
+      "sha256": "8ac9b6ab44078a0178f2b0530b4dd8515e7e41716c6f58ed061019458e17aa4e",
+      "license_file": "references/oci-okit-UPL.txt",
+      "preparation": {
+        "contrast": "review-on-both"
+      }
+    }
+  },
+  "okit-object-storage": {
+    "default": {
+      "file": "assets/oci/okit-object-storage.svg",
+      "label": "Object Storage (Oracle OKIT)",
+      "category": "Oracle OKIT",
+      "aliases": [
+        "Object Storage",
+        "Oracle OCI Object Storage"
+      ],
+      "status": "pinned",
+      "source": "https://github.com/oracle/oci-designer-toolkit/blob/703d25cd197fe96c4339801137b9a5456973cb79/okitclassic/okitserver/static/okit/palette/svg/ObjectStorage.svg",
+      "sha256": "d81b451e31e1d9efef9231b640de4c7179570b34d37707436d38a3c6474a7738",
+      "license_file": "references/oci-okit-UPL.txt",
+      "preparation": {
+        "contrast": "review-on-both"
+      }
+    }
+  }
+}

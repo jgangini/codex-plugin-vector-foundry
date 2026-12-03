@@ -17,9 +17,10 @@ python3 <skill>/scripts/icons.py validate ./drafts/my-icon.svg
 
 - Resolve aliases and use provider filters. If a service or location query is ambiguous, show the matching IDs and ask for the intended option before using it. A zone result includes its parent region when the source catalog has one.
 - Use the returned icon name, library and variant. Prefer current over legacy for new designs. Use Lucide for generic concepts.
-- Lucide SVGs ship with the plugin. Vendor and branded icons are indexed. If an authorized Whiteboard asset pack is available, pass its flat catalog directory to fetch with --asset-pack. Its file must match the recorded SHA-256. Otherwise follow the source link and check its permitted use.
-- Use audit to verify bundled SVGs. Passing --asset-pack also checks the indexed assets in the supplied pack. Search and audit are offline.
-- Only Lucide supports color and size overrides. Keep vendor geometry and original bytes when exporting from an authorized pack.
+- Lucide and five Oracle OKIT SVGs ship with the plugin. Search identifies them as bundled. For verified provider entries, run fetch with the listed library and exact name. It obtains official AWS, Azure, Google Cloud or OCI packages directly, records hashes and provenance, and caches the verified archive. Use --offline to limit export to bundled or cached sources.
+- AWS, Azure and Google Cloud originals retain their bytes. OCI draw.io shapes are labeled converted vectors and AIDP is labeled an extracted vector. Prefer current Google Cloud icons. Use --allow-legacy only when restoring old diagrams.
+- If an entry has no verified automatic source, consult the official page and use the candidate workflow below. Keep approved legacy packs optional through --asset-pack. The search and audit commands remain offline.
+- Only Lucide supports color and size overrides. Keep vendor geometry and original bytes when exporting from an authorized pack or an official SVG archive.
 
 ## Research and prepare missing SVGs
 

@@ -54,10 +54,10 @@ class VectorFoundryTests(unittest.TestCase):
 
     def test_icon_lookup_distinguishes_bundled_and_indexed_files(self):
         icon = self.command('search', 'Amazon API Gateway', '--library', 'aws')['icons'][0]
-        self.assertEqual(icon['availability'], 'local_pack')
+        self.assertEqual(icon['availability'], 'official')
         self.assertIn('awsstatic.com', icon['source'])
         audit = self.command('audit')
-        self.assertEqual(audit['svg_variants'], 1891)
+        self.assertEqual(audit['svg_variants'], 1896)
         self.assertEqual(audit['index_only_variants'], 3418)
 
     def test_service_icons_resolve_to_indexed_names(self):

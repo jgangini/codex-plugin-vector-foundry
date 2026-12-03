@@ -4,7 +4,7 @@
 
 <p align="center">Cloud service and region catalogs, SVG icon lookup, and a review workflow for missing vectors.</p>
 
-<p align="center"><a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a> <a href="plugins/codex-plugin-vector-foundry/plugin.json"><img alt="Plugin version 0.1.1" src="https://img.shields.io/badge/plugin-0.1.1-blue?style=flat-square"></a></p>
+<p align="center"><a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a> <a href="plugins/codex-plugin-vector-foundry/plugin.json"><img alt="Plugin version 0.1.2" src="https://img.shields.io/badge/plugin-0.1.2-blue?style=flat-square"></a></p>
 
 <p align="center"><strong>Technologies</strong></p>
 <p align="center"><a href="https://www.python.org/"><img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-blue?style=flat-square"></a> <a href="https://learn.chatgpt.com/docs/cli"><img alt="Codex CLI" src="https://img.shields.io/badge/Codex-CLI-blue?style=flat-square"></a></p>
@@ -26,7 +26,7 @@ Vector Foundry provides catalog lookup and SVG preparation. A host application c
 
 ## Catalog coverage
 
-The plugin contains 795 service records, 455 region and zone records, and an offline index of 5,309 SVG variants covering 4,637 names. Lucide vectors are bundled. Vendor and branded icons can be found by name and source, and reused from a matching authorized asset pack. [Asset notices](THIRD-PARTY-NOTICES.md)
+The plugin contains 795 service records, 455 region and zone records, and an offline icon index. It bundles Lucide and five UPL-licensed OCI vectors from Oracle OKIT. For the rest of its verified provider catalog, it fetches AWS, Azure, Google Cloud and OCI assets from their official packages and caches the verified archives for offline reuse. [Asset notices](THIRD-PARTY-NOTICES.md)
 
 ## Documentation
 
