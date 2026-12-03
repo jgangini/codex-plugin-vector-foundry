@@ -10,7 +10,7 @@ codex plugin add codex-plugin-vector-foundry@vector-foundry
 codex plugin list --marketplace vector-foundry
 ```
 
-To keep a fixed version, use --ref v0.1.0 with the marketplace add command. In a Codex session with Vector Foundry enabled, ask for the service ID, icon ID and region for Oracle Object Storage in commercial Chicago. The result identifies the service and the commercial region us-chicago-1.
+To keep a fixed version, use --ref v0.1.1 with the marketplace add command. In a Codex session with Vector Foundry enabled, ask for the service ID, icon ID and region for Oracle Object Storage in commercial Chicago. The result identifies the service and the commercial region us-chicago-1.
 
 For a presentation, ask for a generic workflow icon in SVG. Vector Foundry can export the bundled Lucide asset and its provenance. If a suitable vector is missing, use the [research and candidate workflow](../plugins/codex-plugin-vector-foundry/skills/svg-icon-assets/references/obtaining-missing-assets.md) to prepare one for review.
 

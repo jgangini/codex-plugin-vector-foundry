@@ -4,7 +4,7 @@
 
 <p align="center">Cloud service and region catalogs, SVG icon lookup, and a review workflow for missing vectors.</p>
 
-<p align="center"><a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a> <a href="plugins/codex-plugin-vector-foundry/plugin.json"><img alt="Plugin version 0.1.0" src="https://img.shields.io/badge/plugin-0.1.0-blue?style=flat-square"></a></p>
+<p align="center"><a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a> <a href="plugins/codex-plugin-vector-foundry/plugin.json"><img alt="Plugin version 0.1.1" src="https://img.shields.io/badge/plugin-0.1.1-blue?style=flat-square"></a></p>
 
 <p align="center"><strong>Technologies</strong></p>
 <p align="center"><a href="https://www.python.org/"><img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-blue?style=flat-square"></a> <a href="https://learn.chatgpt.com/docs/cli"><img alt="Codex CLI" src="https://img.shields.io/badge/Codex-CLI-blue?style=flat-square"></a></p>
