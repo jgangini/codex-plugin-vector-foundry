@@ -58,7 +58,31 @@ class VectorFoundryTests(unittest.TestCase):
         self.assertIn('awsstatic.com', icon['source'])
         audit = self.command('audit')
         self.assertEqual(audit['svg_variants'], 1896)
-        self.assertEqual(audit['index_only_variants'], 3418)
+        self.assertEqual(audit['index_only_variants'], 3418 + 2630)
+
+    def test_reicon_index_is_pinned_and_searchable_offline(self):
+        source = SKILL / 'references' / 'reicon-index.json'
+        self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),
+                         '542608a04b017b88430e7f5609f30f789063727f36135fa346ee924988c8a88f')
+        libraries = self.command('libraries')
+        self.assertEqual(libraries['reicon']['icons'], 2630)
+        result = self.command('search', 'sort down', '--library', 'reicon')
+        icon = next(icon for icon in result['icons'] if icon['name'] == 'sort-down')
+        self.assertEqual(icon['availability'], 'source')
+        self.assertEqual(icon['source'], 'https://reicon.dev/icon/sort-down')
+        results = self.command('search', 'security badge', '--library', 'reicon')['icons']
+        self.assertIn('shield-check', {icon['name'] for icon in results})
+        audit = self.command('audit', '--library', 'reicon')
+        self.assertEqual((audit['svg_variants'], audit['index_only_variants']), (0, 2630))
+
+    def test_reicon_fetch_links_to_the_reviewable_source_without_writing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / 'reicon-export'
+            error = self.command('fetch', '--library', 'reicon', '--name', 'sort-down',
+                                 '--offline', '--out', target, expected=1)
+            self.assertIn('reference catalog', error)
+            self.assertIn('https://reicon.dev/icon/sort-down', error)
+            self.assertFalse(target.exists())
 
     def test_service_icons_resolve_to_indexed_names(self):
         references = SKILL / 'references'

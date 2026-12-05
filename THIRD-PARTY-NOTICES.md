@@ -6,4 +6,6 @@ Lucide SVGs retain the [ISC and Feather MIT notices](./plugins/codex-plugin-vect
 
 Five older OCI icons with identifiers beginning with `okit-` are bundled unmodified from [Oracle OCI Designer Toolkit at revision 703d25c](https://github.com/oracle/oci-designer-toolkit/tree/703d25cd197fe96c4339801137b9a5456973cb79/okitclassic/okitserver/static/okit/palette/svg) under the [Universal Permissive License 1.0](./plugins/codex-plugin-vector-foundry/skills/svg-icon-assets/references/oci-okit-UPL.txt).
 
+The bundled Reicon name/category index is from [Reicon v2.0.0](https://github.com/dqev/reicon/releases/tag/v2.0.0) and includes its [MIT notice](plugins/codex-plugin-vector-foundry/skills/svg-icon-assets/references/reicon-LICENSE.txt). For separately acquired artwork, Reicon credits Solar Icons by 480 Design under CC BY 4.0 and Zappicon. See the [Reicon attribution workflow](plugins/codex-plugin-vector-foundry/skills/svg-icon-assets/references/reicon.md) before reusing a selected SVG.
+
 The plugin's bot-and-sparkle icon is reused from the MIT-licensed [OCI Deploy Studio icon](https://github.com/jgangini/codex-plugin-oci-deploy-studio/blob/a568bc4850aeec0ba91ad2f51217747971d005e9/plugin/assets/icon.png) by Joel Gangini. The Vector Foundry robot illustration is the README cover.

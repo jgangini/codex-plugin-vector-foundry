@@ -35,6 +35,21 @@ def load_icon_catalog():
                     }
     okit = json.loads((references / 'oci-okit.json').read_text('utf-8'))
     catalog['oci']['icons'].update(okit)
+    rows = json.loads((references / 'reicon-index.json').read_text('utf-8'))
+    catalog['reicon'] = {
+        'license_files': ['references/reicon-LICENSE.txt'],
+        'icons': {
+            row['n']: {'default': {
+                'label': row['n'].replace('-', ' ').title(),
+                'category': row['c'],
+                'aliases': row['t'],
+                'status': 'reference',
+                'preparation': {'contrast': 'unreviewed'},
+                'source': 'https://reicon.dev/icon/' + row['n'],
+            }}
+            for row in rows
+        },
+    }
     return catalog
 
 
@@ -123,6 +138,8 @@ def static_svg(data, allow_dimensions=False):
 
 
 def icon_bytes(args, source):
+    if source['status'] == 'reference':
+        raise ValueError('Reicon is a reference catalog. Review the icon and its attribution at: ' + source['source'])
     official = source.get('official')
     if args.asset_pack or 'file' in source or args.library not in SOURCES:
         return source_bytes(source, args.asset_pack), None
@@ -201,7 +218,7 @@ def search_catalog(catalog, query, library=None, limit=40):
             if all(t in haystack for t in terms):
                 result.append({'library':lib,'name':name,'label':first['label'],'variants':list(variants),'status':first['status'],'contrast':first['preparation']['contrast'],
                     'availability': ('bundled' if 'file' in first else 'official' if 'official' in first
-                                     else 'source' if lib in SOURCES else 'local_pack'),
+                                     else 'source' if lib in SOURCES or first['status'] == 'reference' else 'local_pack'),
                     'source':first.get('official', {}).get('url') or first.get('source') or (SOURCES[lib][1] if lib in SOURCES else None)})
     result.sort(key=lambda r:(r['status'] not in ('current', 'pinned'), r['status'] == 'legacy', r['library'], r['name']))
     return {'matches':len(result),'returned':min(limit,len(result)),'icons':result[:limit]}
